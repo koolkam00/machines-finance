@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialized intelligence, demonstrated | Andrew Kam</title>
+<meta name="description" content="I applied by doing the job first. I put a real workload on rented accelerators and built the unit economics from what they actually cost.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andrew Kam">
+<meta property="og:title" content="Specialized intelligence, demonstrated | Andrew Kam">
+<meta property="og:description" content="I applied by doing the job first. I put a real workload on rented accelerators and built the unit economics from what they actually cost.">
+<meta property="og:url" content="https://koolkam00.github.io/machines-finance/">
+<meta property="og:image" content="https://koolkam00.github.io/machines-finance/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Specialized intelligence, demonstrated | Andrew Kam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Specialized intelligence, demonstrated | Andrew Kam">
+<meta name="twitter:description" content="I applied by doing the job first. I put a real workload on rented accelerators and built the unit economics from what they actually cost.">
+<meta name="twitter:image" content="https://koolkam00.github.io/machines-finance/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    /* ---- core ---- */
+    --ivory-l:#FAF9F5; --ivory-m:#F0EEE6; --ivory-d:#E8E6DC;
+    --slate-d:#141413; --slate-m:#3D3D3A; --slate-l:#5E5D59;
+    --cloud-d:#87867F; --cloud-m:#B0AEA5; --cloud-l:#D1CFC5; --white:#FFFFFF;
+    --clay:#D97757; --accent:#C6613F; --oat:#E3DACC;
+    --border:#1414131A; --border-h:#14141333;
+
+    /* aliases so the shared script keeps working unchanged */
+    --page:var(--ivory-m); --surface-1:var(--white);
+    --ink-1:var(--slate-d); --ink-2:var(--slate-l); --muted:var(--cloud-d);
+    --grid:var(--border); --baseline:var(--cloud-l); --ring:var(--border);
+    /* slate for the model we own, cloud for the rented one. Clay is a spice,
+       reserved for the savings figure -- never a button, never a whole series. */
+    --s1:#141413; --s2:#87867F; --good:#C6613F; --bad:#87867F;
+
+    --site:1432px; --margin:64px; --measure:900px;
+    --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ivory-m);color:var(--slate-d);
+       font:400 20px/1.4 var(--serif);-webkit-font-smoothing:antialiased}
+
+  .wrap{max-width:var(--site);margin:0 auto;padding:0 24px}
+  @media(min-width:900px){ .wrap{padding:0 var(--margin)} }
+
+  /* ================= header: sticky, transparent, underline on hover ================= */
+  .nav{position:sticky;top:0;z-index:1000;background:transparent}
+  .nav-in{max-width:var(--site);margin:0 auto;padding:0 24px;height:72px;
+          display:flex;align-items:center;gap:24px}
+  @media(min-width:900px){ .nav-in{padding:0 var(--margin)} }
+  .brand{font:600 15px/1 var(--sans);letter-spacing:-.0025em;color:var(--slate-d);
+         text-decoration:none;flex:none}
+  .navlinks{display:none;margin-left:auto;align-items:center;height:100%}
+  @media(min-width:1000px){ .navlinks{display:flex} }
+  .navlinks a{font:400 15px/1 var(--sans);letter-spacing:-.0025em;color:var(--slate-d);
+              text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em;
+              padding:0 12px;height:100%;display:flex;align-items:center;
+              transition:text-decoration-color .2s ease,color .2s ease}
+  .navlinks a:hover{text-decoration-color:currentColor}
+  .navlinks a.current{color:var(--slate-l);text-decoration-color:currentColor}
+  /* The nav is transparent, so it must invert while the slate band passes under it. */
+  .nav.over-dark .brand,.nav.over-dark .navlinks a{color:var(--ivory-l)}
+  .nav.over-dark .navlinks a.current{color:var(--cloud-m)}
+
+  /* ================= buttons ================= */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;
+       padding:8px 16px;border-radius:8px;border:1px solid var(--slate-d);
+       font:500 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;
+       background:var(--slate-d);color:var(--ivory-l);transition:background .2s ease,border-color .2s ease,color .2s ease}
+  .btn:hover{background:var(--slate-m);border-color:var(--slate-m)}
+  .btn.secondary{background:transparent;color:var(--slate-d)}
+  .btn.secondary:hover{background:var(--slate-d);color:var(--ivory-l)}
+  .on-dark .btn{background:var(--ivory-l);color:var(--slate-d);border-color:var(--ivory-l)}
+  .on-dark .btn:hover{background:var(--ivory-d);border-color:var(--ivory-d)}
+  .on-dark .btn.secondary{background:transparent;color:var(--ivory-l);border-color:#FAF9F540}
+  .on-dark .btn.secondary:hover{background:var(--ivory-l);color:var(--slate-d)}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+
+  /* ================= type: sans 700 display over serif 400 body ================= */
+  h1,h2,h3{font-family:var(--sans);font-weight:700;line-height:1.1;letter-spacing:0;margin:0;color:var(--slate-d)}
+  h1{font-size:40px}
+  @media(min-width:700px){ h1{font-size:48px} }
+  @media(min-width:1100px){ h1{font-size:64px} }
+  h2{font-size:32px;line-height:1.15}
+  @media(min-width:900px){ h2{font-size:48px} }
+  h3{font-size:24px;line-height:1.2}
+  p{margin:0 0 16px;font:400 20px/1.4 var(--serif);color:var(--slate-l);max-width:var(--measure)}
+  a{color:var(--slate-d)}
+  .eyebrow{display:block;font:500 14px/1.3 var(--sans);color:var(--cloud-d);margin-bottom:24px}
+  .lede{font:400 24px/1.4 var(--serif);color:var(--slate-l);max-width:760px;margin:24px 0 0}
+  .note{font:400 18px/1.4 var(--serif);color:var(--cloud-d);max-width:var(--measure)}
+  .meta{font:500 14px/1.3 var(--sans);color:var(--cloud-d)}
+
+  /* ================= sections: left-aligned, lots of air ================= */
+  .sect{padding:96px 0}
+  @media(min-width:900px){ .sect{padding:160px 0} }
+  .sect.alt{background:var(--ivory-l)}
+  .head{margin-bottom:64px;max-width:var(--measure)}
+  .head p{margin:24px 0 0}
+  [id]{scroll-margin-top:88px}
+
+  /* ================= hero ================= */
+  .hero{padding:96px 0 96px}
+  @media(min-width:900px){ .hero{padding:160px 0 160px} }
+  .hero h1{max-width:1000px}
+  .byline{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:40px;
+          font:500 14px/1.3 var(--sans);color:var(--cloud-d)}
+  .byline b{color:var(--slate-d);font-weight:600}
+  .byline a{color:var(--slate-l);text-decoration:underline;text-underline-offset:.2em}
+  .byline a:hover{color:var(--slate-d)}
+
+  /* ================= cards ================= */
+  .card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px}
+  .grid-3{display:grid;grid-template-columns:1fr;gap:32px}
+  @media(min-width:820px){ .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))} }
+  .claim{display:flex;flex-direction:column;gap:16px}
+  .claim .k{font:500 14px/1.3 var(--mono);color:var(--cloud-d)}
+  .claim p{margin:0;font-size:20px;max-width:none}
+
+  /* ================= scoreboard ================= */
+  table.score{border-collapse:collapse;width:100%;min-width:760px;
+              font:400 18px/1.4 var(--serif)}
+  .score th,.score td{padding:16px 12px;text-align:right;border-bottom:1px solid var(--border);
+                      font-variant-numeric:tabular-nums}
+  .score th:first-child,.score td:first-child{text-align:left}
+  .score thead th{font:500 14px/1.3 var(--sans);color:var(--cloud-d)}
+  .score tr.ours{background:var(--ivory-m)}
+  .score td.acc{font:700 26px/1.1 var(--sans)}
+  .score .sub{display:block;font:400 14px/1.3 var(--sans);color:var(--cloud-d);margin-top:4px}
+  .score tbody td:first-child{font:600 18px/1.3 var(--sans)}
+  .tag{display:none}
+  .fieldbars{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+             gap:16px 32px}
+  .fb{display:grid;grid-template-columns:1fr auto;gap:6px;
+      font:500 14px/1.3 var(--sans);color:var(--slate-l)}
+  .fb>span:first-child{font-family:var(--mono);font-weight:400;color:var(--cloud-d)}
+  .fb .bar{grid-column:1/-1;height:6px;border-radius:4px;background:var(--ivory-d);position:relative;overflow:hidden}
+  .fb .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:4px}
+  .fb .bar i.f{background:var(--s2)}
+
+  /* ================= chips ================= */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+  .chip{min-height:36px;padding:8px 16px;border-radius:8px;border:1px solid var(--border);
+        background:transparent;color:var(--slate-d);font:500 15px/1.2 var(--sans);cursor:pointer;
+        transition:border-color .2s ease,background .2s ease,color .2s ease}
+  .chip:hover{border-color:var(--border-h)}
+  .chip[aria-pressed="true"]{background:var(--slate-d);border-color:var(--slate-d);color:var(--ivory-l)}
+
+  /* ================= calculator ================= */
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 32px}
+  label.ctl{display:block}
+  label.ctl b{display:block;font:500 14px/1.3 var(--sans);color:var(--cloud-d);margin-bottom:10px}
+  input[type=range]{width:100%;accent-color:var(--slate-d)}
+  input[type=number],select{width:100%;min-height:36px;padding:8px 12px;border:1px solid var(--border);
+    border-radius:8px;background:var(--white);color:var(--slate-d);font:400 15px/1.2 var(--sans)}
+  input:focus,select:focus,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--slate-d);outline-offset:2px}
+  .ctl-static{min-height:36px;padding:8px 0;font:400 15px/1.2 var(--sans);color:var(--slate-d);
+              border-bottom:1px solid var(--border);display:flex;align-items:center}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;margin:32px 0}
+  .tile{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px}
+  .tile .k{font:500 14px/1.3 var(--sans);color:var(--cloud-d);margin-bottom:12px}
+  .tile .v{font:700 40px/1.1 var(--sans);color:var(--slate-d)}
+  .tile .d{font:400 16px/1.4 var(--serif);color:var(--slate-l);margin-top:12px}
+  .tile .v.save{color:var(--accent)}
+  .legend{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:0 0 16px;
+          font:500 14px/1.3 var(--sans);color:var(--slate-l)}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .tbl-toggle{background:none;border:none;color:var(--slate-l);text-decoration:underline;
+              text-underline-offset:.2em;cursor:pointer;font:500 15px/1.2 var(--sans);padding:0}
+  .tbl-toggle:hover{color:var(--slate-d)}
+  #tooltip{position:fixed;pointer-events:none;background:var(--white);border:1px solid var(--border);
+    box-shadow:0 8px 24px #14141314;border-radius:8px;padding:12px 14px;
+    font:400 15px/1.3 var(--sans);display:none;z-index:9}
+  #tooltip .t{font:500 13px/1.3 var(--mono);color:var(--cloud-d);margin-bottom:5px}
+  svg text{font:400 14px var(--sans);fill:var(--slate-l)}
+  svg .dl{font:600 14px var(--sans)}
+  svg .be-label{font:500 13px var(--mono);fill:var(--slate-d)}
+
+  /* ================= steps ================= */
+  .steps{display:grid;gap:32px;grid-template-columns:1fr}
+  @media(min-width:900px){ .steps{grid-template-columns:1fr 1fr} }
+  .step{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:32px;
+        display:flex;flex-direction:column}
+  .step .num{font:500 14px/1.3 var(--mono);color:var(--clay);margin-bottom:16px}
+  .step h3{margin:0 0 12px;font-size:24px}
+  .step p{margin:0;font-size:18px;max-width:none}
+  .step .meta{margin-top:auto;padding-top:24px;font:500 14px/1.3 var(--sans);color:var(--cloud-d)}
+
+  /* ================= sample explorer ================= */
+  table.cmp{border-collapse:collapse;width:100%;min-width:680px;font:400 16px/1.4 var(--serif)}
+  .cmp th,.cmp td{padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  .cmp thead th{font:500 14px/1.3 var(--sans);color:var(--cloud-d)}
+  .cmp td.v{font-variant-numeric:tabular-nums;max-width:220px;overflow-wrap:break-word}
+  .cmp tbody td:first-child{font:400 14px/1.4 var(--mono);color:var(--cloud-d)}
+  .ok{color:var(--slate-d);font-weight:700}
+  .no{color:var(--cloud-d);font-weight:700}
+  .lat{font:400 13px/1.3 var(--mono);color:var(--cloud-d)}
+  .src{margin-top:24px;font:400 16px/1.4 var(--serif);color:var(--cloud-d)}
+
+  /* ================= inverted slate band ================= */
+  .band{background:var(--slate-d);color:var(--ivory-l)}
+  .band h2,.band h3{color:var(--ivory-l)}
+  .band p{color:#FAF9F5B3}
+  .band .eyebrow{color:var(--cloud-m)}
+  .band .note{color:#FAF9F580}
+
+  /* ================= footer ================= */
+  footer.site{background:var(--ivory-m);border-top:1px solid var(--border);padding:96px 0 32px}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:48px}
+  @media(min-width:900px){ .foot-grid{grid-template-columns:1fr 1fr;gap:80px} }
+  .foot-h{font:500 14px/1.3 var(--sans);color:var(--cloud-d);margin:0 0 16px}
+  footer.site p{font:400 18px/1.4 var(--serif);color:var(--slate-l)}
+  footer.site a{color:var(--slate-l);text-decoration:underline;text-underline-offset:.2em}
+  footer.site a:hover{color:var(--slate-d)}
+  .foot-legal{margin-top:80px;padding-top:24px;border-top:1px solid var(--border);
+              display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+              font:500 14px/1.3 var(--sans);color:var(--cloud-d)}
+
+  /* ================= motion: colour and underline only ================= */
+  @media(prefers-reduced-motion:no-preference){
+    .js .reveal{opacity:0}
+    .js .reveal.in{opacity:1;transition:opacity .3s ease}
+  }
+  @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Andrew Kam</a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#results">Results</a>
+      <a href="#calc">Cost model</a>
+      <a href="#build">Method</a>
+      <a href="#samples">Samples</a>
+      <a href="#machines">Machines</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow" id="heroEyebrow"></span>
+      <h1>Specialized intelligence, demonstrated</h1>
+      <p class="lede" id="tldrLine"></p>
+      <div class="byline"><span><b>Andrew Kam</b></span><span>·</span><a id="mailto" href="#">andrew.kam00@gmail.com</a>
+        <span id="liWrap" hidden>·</span><a id="liLink" href="#" hidden>LinkedIn</a></div>
+    </div>
+  </section>
+
+  <!-- claims -->
+  <section class="sect alt">
+    <div class="wrap"><div class="grid-3" id="claims"></div></div>
+  </section>
+
+  <!-- scoreboard -->
+  <section class="sect" id="results">
+    <div class="wrap">
+      <div class="head"><h2>Base vs. tuned, on the same held-out documents</h2></div>
+      <div class="card">
+        <div style="overflow-x:auto"><table class="score" id="scoreTable"></table></div>
+        <div class="fieldbars" id="fieldbars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- calculator -->
+  <section class="sect alt" id="calc">
+    <div class="wrap">
+      <div class="head">
+        <h2>Rent vs. own: when does specialization pay for itself?</h2>
+        <p>Every number in the featured preset is measured from the experiment above, not estimated.
+        Set your own workload and watch the curves cross.</p>
+      </div>
+      <div class="chips" id="calcPresets" role="group" aria-label="Workload presets"></div>
+      <div class="card">
+        <div class="controls">
+          <label class="ctl"><b>Requests per month: <span id="volLbl"></span></b>
+            <input type="range" id="vol" min="0" max="1000" value="500" aria-label="Requests per month"></label>
+          <label class="ctl"><b>Input tokens / request</b>
+            <input type="number" id="tin" value="8944" min="1" step="100"></label>
+          <label class="ctl"><b>One-time specialization cost ($)</b>
+            <input type="number" id="upfront" value="30" min="0" step="25"></label>
+          <label class="ctl" style="grid-column:1"><b>Frontier model (rented)</b>
+            <select id="frontierSel"></select></label>
+          <label class="ctl"><b>Output tokens (rented)</b>
+            <input type="number" id="tout" value="273" min="1" step="10"></label>
+          <label class="ctl" style="grid-column:1"><b>Owned model serving</b>
+            <div class="ctl-static" id="ownedName"></div></label>
+          <label class="ctl"><b>Output tokens (owned)</b>
+            <input type="number" id="toutOwned" value="103" min="1" step="10"></label>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Renting (monthly)</div><div class="v" id="tRent"></div><div class="d" id="tRentD"></div></div>
+        <div class="tile"><div class="k">Owning (monthly)</div><div class="v" id="tOwn"></div><div class="d" id="tOwnD"></div></div>
+        <div class="tile"><div class="k">Breakeven</div><div class="v" id="tBE"></div><div class="d" id="tBED"></div></div>
+        <div class="tile"><div class="k">Saved in year one</div><div class="v save" id="tSave"></div><div class="d" id="tSaveD"></div></div>
+      </div>
+      <div class="card">
+        <div class="legend">
+          <span><span class="sw" style="background:var(--s2)"></span>Renting (frontier API)</span>
+          <span><span class="sw" style="background:var(--s1)"></span>Owning (tuned open model)</span>
+          <span style="margin-left:auto"><button class="tbl-toggle" id="tblBtn" aria-expanded="false">View as table</button></span>
+        </div>
+        <div style="position:relative"><svg id="chart" width="100%" height="360" role="img"
+          aria-label="Cumulative cost over twelve months for renting a frontier model versus owning a tuned open model"></svg></div>
+        <div id="tblWrap" hidden style="margin-top:24px;overflow-x:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- machines band, inverted slate -->
+  <section class="sect band on-dark" id="machines">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Machines</span>
+        <h2 id="gtmHead"></h2>
+      </div>
+      <p id="gtmBody" style="font-size:24px;max-width:900px"></p>
+      <p class="note" id="gtmTargets" style="margin-top:32px"></p>
+    </div>
+  </section>
+
+  <!-- method -->
+  <section class="sect" id="build">
+    <div class="wrap">
+      <div class="head"><h2>What I actually did, start to finish</h2></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <!-- samples -->
+  <section class="sect alt" id="samples">
+    <div class="wrap">
+      <div class="head">
+        <h2>See it read a real agreement</h2>
+        <p>Every document below is from the held-out test set. The models never saw them in training.
+        Pick one; every cell is a recorded model output from the eval run, checked against the human reviewed answer.</p>
+      </div>
+      <div class="chips" id="sampleChips"></div>
+      <div class="card">
+        <div style="overflow-x:auto"><table class="cmp" id="cmpTable"></table></div>
+        <div class="src" id="srcLink"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing -->
+  <section class="sect" id="closing">
+    <div class="wrap">
+      <div class="head"><h2>Why this page exists</h2></div>
+      <p id="about" style="font-size:24px"></p>
+      <div class="btn-row">
+        <a class="btn" id="cta" href="#"><span id="ctaLabel"></span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3 class="foot-h">Andrew Kam</h3>
+        <p id="footContact"></p>
+      </div>
+      <div>
+        <h3 class="foot-h">Provenance</h3>
+        <p>Dataset: executed credit agreements filed with the SEC (EDGAR full-text search).
+        No affiliation with Anthropic or Fireworks AI. This is an independent application project.</p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span id="stamp"></span>
+      <span>Independent application project</span>
+    </div>
+  </div>
+</footer>
+
+<div id="tooltip" role="status"></div>
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+const DATA = {"models": [{"key": "frontier", "label": "GPT-5.6-sol", "sub": "rented frontier API", "tag": "REFERENCE", "ours": false, "acc": 0.9742, "cost": 52.91, "lat": 6.01, "fields": {"borrower_name": 0.9796, "administrative_agent": 1.0, "agreement_date": 0.9592, "total_facility_size_usd": 0.9388, "facility_types": 0.9568, "maturity_date": 1.0, "benchmark_rate": 1.0, "governing_law": 0.9592}, "n": 49}, {"key": "base8b", "label": "Llama-3.1-8B (base)", "sub": "open weights, untouched", "tag": "", "ours": false, "acc": 0.6687, "cost": 1.78, "lat": 3.02, "fields": {"borrower_name": 0.7959, "administrative_agent": 0.8571, "agreement_date": 0.6735, "total_facility_size_usd": 0.449, "facility_types": 0.5127, "maturity_date": 0.5918, "benchmark_rate": 0.6735, "governing_law": 0.7959}, "n": 49}, {"key": "tuned8b", "label": "Llama-3.1-8B (tuned)", "sub": "$2 LoRA on Fireworks", "tag": "", "ours": true, "acc": 0.9031, "cost": 1.77, "lat": 3.37, "fields": {"borrower_name": 0.9388, "administrative_agent": 0.9796, "agreement_date": 0.9592, "total_facility_size_usd": 0.6327, "facility_types": 0.8985, "maturity_date": 0.898, "benchmark_rate": 0.9388, "governing_law": 0.9796}, "n": 49}, {"key": "qwen8b_base", "label": "Qwen3-8B (base)", "sub": "open weights, untouched", "tag": "", "ours": false, "acc": 0.8019, "cost": 1.88, "lat": 8.91, "fields": {"borrower_name": 0.9388, "administrative_agent": 0.9388, "agreement_date": 0.9796, "total_facility_size_usd": 0.6327, "facility_types": 0.5783, "maturity_date": 0.6531, "benchmark_rate": 0.7347, "governing_law": 0.9592}, "n": 49}, {"key": "qwen8b", "label": "Qwen3-8B (tuned)", "sub": "newer family", "tag": "EXPERIMENT", "ours": false, "acc": 0.83, "cost": 1.86, "lat": 5.3, "fields": {"borrower_name": 0.9388, "administrative_agent": 0.9388, "agreement_date": 0.9796, "total_facility_size_usd": 0.7143, "facility_types": 0.6401, "maturity_date": 0.6735, "benchmark_rate": 0.7755, "governing_law": 0.9796}, "n": 49}], "families": [{"label": "Llama-3.1-8B", "sub": "dense 8B \u00b7 2024 \u00b7 $2 LoRA", "ours": true, "base": {"acc": 0.6687, "cost": 1.78, "lat": 3.02}, "tuned": {"acc": 0.9031, "cost": 1.77, "lat": 3.37}}, {"label": "Qwen3-8B", "sub": "dense 8B \u00b7 2025", "ours": false, "base": {"acc": 0.8019, "cost": 1.88, "lat": 8.91}, "tuned": {"acc": 0.83, "cost": 1.86, "lat": 5.3}}], "samples": [{"id": "000119312524125057_1487712", "company": "AIR LEASE CORP", "date": "2024-04-30", "url": "https://www.sec.gov/Archives/edgar/data/1487712/000119312524125057/d825625dex101.htm", "gold": {"borrower_name": "AIR LEASE CORPORATION", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2024-04-29", "total_facility_size_usd": 7807500000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2028-05-05", "benchmark_rate": "SOFR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "AIR LEASE CORPORATION", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2024-04-29", "total_facility_size_usd": 7807500000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2028-05-05", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 5.97}, {"name": "Base 8B", "pred": null, "lat": 10.64}, {"name": "Tuned 8B", "pred": {"borrower_name": "AIR LEASE CORPORATION", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2024-04-29", "total_facility_size_usd": null, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2028-05-05", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.25}]}, {"id": "000119312525262515_732717", "company": "AT&T INC.", "date": "2025-11-03", "url": "https://www.sec.gov/Archives/edgar/data/732717/000119312525262515/d935272dex101.htm", "gold": {"borrower_name": "AT&T INC.", "administrative_agent": "CITIBANK, N.A.", "agreement_date": "2025-11-03", "total_facility_size_usd": 12000000000, "facility_types": ["revolving"], "maturity_date": "2030-11-03", "benchmark_rate": "SOFR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "AT&T INC.", "administrative_agent": "CITIBANK, N.A.", "agreement_date": "2025-11-03", "total_facility_size_usd": 12000000000, "facility_types": ["revolving"], "maturity_date": "2030-11-03", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 6.98}, {"name": "Base 8B", "pred": null, "lat": 10.27}, {"name": "Tuned 8B", "pred": {"borrower_name": "AT&T INC.", "administrative_agent": "CITIBANK, N.A.", "agreement_date": "2025-11-03", "total_facility_size_usd": 12000000000, "facility_types": ["revolving"], "maturity_date": "2030-11-03", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.0}]}, {"id": "000114036125035307_10795", "company": "BECTON DICKINSON & CO", "date": "2025-09-18", "url": "https://www.sec.gov/Archives/edgar/data/10795/000114036125035307/ef20055689_ex10-1.htm", "gold": {"borrower_name": "BECTON, DICKINSON AND COMPANY", "administrative_agent": "CITIBANK, N.A.", "agreement_date": "2025-09-16", "total_facility_size_usd": 2750000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2030-09-16", "benchmark_rate": "SOFR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "BECTON, DICKINSON AND COMPANY", "administrative_agent": "CITIBANK, N.A.", "agreement_date": "2025-09-16", "total_facility_size_usd": 2750000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2030-09-16", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.25}, {"name": "Base 8B", "pred": {"borrower_name": "Becton, Dickinson and Company", "administrative_agent": "Citibank, N.A.", "agreement_date": "September 16, 2025", "total_facility_size_usd": null, "facility_types": ["revolving", "letter_of_credit"], "maturity_date": null, "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.05}, {"name": "Tuned 8B", "pred": {"borrower_name": "BECTON, DICKINSON AND COMPANY, Becton Dickinson Euro Finance S.\u00e0 r.l.", "administrative_agent": "CITIBANK, N.A.", "agreement_date": "2025-09-16", "total_facility_size_usd": 2750000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": null, "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.5}]}, {"id": "000114036121014114_1383312", "company": "BROADRIDGE FINANCIAL SOLUTIONS, INC.", "date": "2021-04-23", "url": "https://www.sec.gov/Archives/edgar/data/1383312/000114036121014114/brhc10023561_ex10-1.htm", "gold": {"borrower_name": "BROADRIDGE FINANCIAL SOLUTIONS, INC.", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2021-04-23", "total_facility_size_usd": 1500000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2026-04-23", "benchmark_rate": "LIBOR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "BROADRIDGE FINANCIAL SOLUTIONS, INC.", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2021-04-23", "total_facility_size_usd": 1500000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2026-04-23", "benchmark_rate": "LIBOR", "governing_law": null}, "lat": 7.89}, {"name": "Base 8B", "pred": {"borrower_name": "BROADRIDGE FINANCIAL SOLUTIONS, INC.", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "April 23, 2021", "total_facility_size_usd": null, "facility_types": ["revolving", "swingline", "letter_of_credit"], "maturity_date": "April 23, 2026", "benchmark_rate": "SONIA", "governing_law": "State of New York"}, "lat": 3.15}, {"name": "Tuned 8B", "pred": {"borrower_name": "BROADRIDGE FINANCIAL SOLUTIONS, INC.", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2021-04-23", "total_facility_size_usd": 1500000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2026-04-23", "benchmark_rate": "LIBOR", "governing_law": "New York"}, "lat": 3.56}]}, {"id": "000162828026043937_785557", "company": "DLH Holdings Corp.", "date": "2026-06-17", "url": "https://www.sec.gov/Archives/edgar/data/785557/000162828026043937/form-secondamendmenttocred.htm", "gold": {"borrower_name": "DLH HOLDINGS CORP.", "administrative_agent": "First National Bank of Pennsylvania", "agreement_date": "2026-06-11", "total_facility_size_usd": 240000000, "facility_types": ["revolving", "term_a", "letter_of_credit", "swingline"], "maturity_date": "2027-12-08", "benchmark_rate": "SOFR", "governing_law": "Maryland"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "DLH HOLDINGS CORP.", "administrative_agent": "First National Bank of Pennsylvania", "agreement_date": "2026-06-11", "total_facility_size_usd": 240000000, "facility_types": ["revolving", "term_a", "letter_of_credit", "swingline"], "maturity_date": "2027-12-08", "benchmark_rate": "SOFR", "governing_law": "Maryland"}, "lat": 20.44}, {"name": "Base 8B", "pred": {"borrower_name": "DLH Holdings Corp., DLH Solutions, Inc., Danya International, LLC, Social & Scientific Systems, Inc., Irving Burton Associates, LLC, and DLH, LLC", "administrative_agent": "First National Bank of Pennsylvania", "agreement_date": "June 11, 2026", "total_facility_size_usd": null, "facility_types": ["revolving", "term_a", "term_b"], "maturity_date": "December 8, 2027", "benchmark_rate": "SOFR", "governing_law": "Maryland"}, "lat": 2.59}, {"name": "Tuned 8B", "pred": {"borrower_name": "DLH HOLDINGS CORP.", "administrative_agent": "FIRST NATIONAL BANK OF PENNSYLVANIA", "agreement_date": "2026-06-11", "total_facility_size_usd": 340000000, "facility_types": ["revolving", "term_a", "letter_of_credit", "swingline"], "maturity_date": null, "benchmark_rate": "SOFR", "governing_law": "Maryland"}, "lat": 2.07}]}, {"id": "000119312521071488_918646", "company": "EAGLE MATERIALS INC", "date": "2021-03-05", "url": "https://www.sec.gov/Archives/edgar/data/918646/000119312521071488/d29046dex101.htm", "gold": {"borrower_name": "Eagle Materials Inc.", "administrative_agent": "JPMorgan Chase Bank, N.A.", "agreement_date": "2021-03-04", "total_facility_size_usd": 500000000, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2023-08-02", "benchmark_rate": "LIBOR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "Eagle Materials Inc.", "administrative_agent": "JPMorgan Chase Bank, N.A.", "agreement_date": "2021-03-04", "total_facility_size_usd": null, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2023-08-02", "benchmark_rate": "LIBOR", "governing_law": "New York"}, "lat": 8.44}, {"name": "Base 8B", "pred": {"borrower_name": "Eagle Materials Inc.", "administrative_agent": "JPMorgan Chase Bank, N.A.", "agreement_date": "March 4, 2021", "total_facility_size_usd": null, "facility_types": ["revolving"], "maturity_date": "August 2, 2021", "benchmark_rate": null, "governing_law": "New York"}, "lat": 2.62}, {"name": "Tuned 8B", "pred": {"borrower_name": "Eagle Materials Inc.", "administrative_agent": "JPMorgan Chase Bank, N.A.", "agreement_date": "2021-03-04", "total_facility_size_usd": null, "facility_types": ["revolving", "letter_of_credit", "swingline"], "maturity_date": "2023-08-02", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.29}]}, {"id": "000119312526260817_814547", "company": "FAIR ISAAC CORP", "date": "2026-06-08", "url": "https://www.sec.gov/Archives/edgar/data/814547/000119312526260817/d140061dex101.htm", "gold": {"borrower_name": "FAIR ISAAC CORPORATION", "administrative_agent": "WELLS FARGO BANK, NATIONAL ASSOCIATION", "agreement_date": "2026-06-05", "total_facility_size_usd": 2500000000, "facility_types": ["revolving", "term_a", "swingline"], "maturity_date": "2030-05-13", "benchmark_rate": "SOFR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "FAIR ISAAC CORPORATION", "administrative_agent": "WELLS FARGO BANK, NATIONAL ASSOCIATION", "agreement_date": "2026-06-05", "total_facility_size_usd": 2500000000, "facility_types": ["revolving", "term_a", "letter_of_credit", "swingline"], "maturity_date": "2030-05-13", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 8.33}, {"name": "Base 8B", "pred": {"borrower_name": "FAIR ISAAC CORPORATION", "administrative_agent": "WELLS FARGO BANK, NATIONAL ASSOCIATION", "agreement_date": "2025-05-13", "total_facility_size_usd": null, "facility_types": ["revolving", "term_a", "term_b"], "maturity_date": "2030-05-13", "benchmark_rate": "SOFR", "governing_law": "NEW YORK"}, "lat": 2.86}, {"name": "Tuned 8B", "pred": {"borrower_name": "FAIR ISAAC CORPORATION", "administrative_agent": "WELLS FARGO BANK, NATIONAL ASSOCIATION", "agreement_date": "2026-06-05", "total_facility_size_usd": 2500000000, "facility_types": ["revolving", "term_a", "letter_of_credit", "swingline"], "maturity_date": null, "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.37}]}, {"id": "000119312522096284_1467858", "company": "General Motors Co", "date": "2022-04-05", "url": "https://www.sec.gov/Archives/edgar/data/1467858/000119312522096284/d345200dex101.htm", "gold": {"borrower_name": "GENERAL MOTORS COMPANY", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2022-04-05", "total_facility_size_usd": 2000000000, "facility_types": ["revolving"], "maturity_date": "2023-04-04", "benchmark_rate": "SOFR", "governing_law": "New York"}, "models": [{"name": "GPT-5.6-sol", "pred": {"borrower_name": "GENERAL MOTORS COMPANY", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2022-04-05", "total_facility_size_usd": 2000000000, "facility_types": ["revolving"], "maturity_date": "2023-04-04", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 5.67}, {"name": "Base 8B", "pred": {"borrower_name": "GENERAL MOTORS COMPANY", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2022-04-05", "total_facility_size_usd": null, "facility_types": ["revolving"], "maturity_date": "2023-04-04", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.11}, {"name": "Tuned 8B", "pred": {"borrower_name": "GENERAL MOTORS COMPANY", "administrative_agent": "JPMORGAN CHASE BANK, N.A.", "agreement_date": "2022-04-05", "total_facility_size_usd": 2000000000, "facility_types": ["revolving", "term_a", "letter_of_credit", "swingline"], "maturity_date": "2023-04-04", "benchmark_rate": "SOFR", "governing_law": "New York"}, "lat": 3.36}]}], "fields": ["borrower_name", "administrative_agent", "agreement_date", "total_facility_size_usd", "facility_types", "maturity_date", "benchmark_rate", "governing_law"], "calc": {"tin": 8944, "tout": 273, "toutOwned": 103, "ownedTokRatio": 0.977974, "upfront": 30, "rentPer1k": 52.91, "ownPer1k": 1.77}, "n_test": 49, "frontier": {"acc": 0.9742, "cost": 52.91, "lat": 6.01}, "bars": {"frontier": {"borrower_name": 0.9796, "administrative_agent": 1.0, "agreement_date": 0.9592, "total_facility_size_usd": 0.9388, "facility_types": 0.9568, "maturity_date": 1.0, "benchmark_rate": 1.0, "governing_law": 0.9592}, "best": {"borrower_name": 0.9388, "administrative_agent": 0.9796, "agreement_date": 0.9592, "total_facility_size_usd": 0.6327, "facility_types": 0.8985, "maturity_date": 0.898, "benchmark_rate": 0.9388, "governing_law": 0.9796}, "best_label": "Llama-3.1-8B (tuned)"}, "content": {"tldr": {"role": "Finance & Strategy Manager, Machines", "line1": "I applied by doing the job first. I put a real workload on rented accelerators and built the unit economics from what they actually cost:", "bullets": ["Pulled 289 executed credit agreements from SEC EDGAR and built a labeled extraction benchmark (8 fields, human reviewed gold set)", "LoRA-tuned two open-model families on Fireworks (Llama-3.1-8B and Qwen3-8B) and benchmarked base vs. tuned vs. GPT-5.6-sol, all on the same 49 held-out documents", "Headline result: a $2 fine-tune took Llama-8B from 67% to 90% field accuracy at 1/30th the frontier's cost and half its latency"]}, "story_steps": [{"n": "1", "t": "Built the benchmark", "d": "289 executed credit agreements pulled from SEC EDGAR (2019\u20132026, one per company, amendments filtered out), trimmed to definition-bearing excerpts.", "meta": ""}, {"n": "2", "t": "Made the answer key", "d": "GPT-5.6-sol drafted labels for all 8 fields; 238 documents became training demonstrations, 50 were locked away as the exam. I then human reviewed the exam key for accuracy.", "meta": ""}, {"n": "3", "t": "Fine-tuned on Fireworks", "d": "Supervised LoRA (rank 16, 2 epochs) on 238 demonstrations, across two families. Llama-3.1-8B: 35 minutes, ~$2, +23.4 points. Qwen3-8B, identical recipe: +2.8, despite starting 13 points ahead of Llama off the shelf.", "meta": ""}, {"n": "4", "t": "Priced the decision", "d": "The calculator above turns the measured numbers into the buy-vs-rent breakeven any workload can check. The pattern generalizes: this is the sales tool for every specialized-intelligence conversation.", "meta": "measured, not modeled"}], "gtm_wedge": {"headline": "What this says about machine economics", "body": "The extraction benchmark is the workload. What matters is what it cost to run. Renting a frontier API prices intelligence per token, so the bill scales with volume and never amortises. Owning a tuned model prices it per chip-hour, so the bill is a capacity decision with a one-time cost in front of it, and the two only converge at a utilization you have to forecast. The calculator above is that forecast in miniature: a measured cost per unit of work on each side, the one-time cost to specialize, and the volume where the curves cross. Scale the same three inputs from one workload to a fleet and the question becomes cost per chip-hour, TCO across chip generations, and whether a capacity commitment earns its structure. That is the work I want to do.", "targets": "The measured case: $52.91 per 1K documents rented against $1.77 owned, a $30 one-time cost to specialize, and a breakeven inside the first day at 100K documents a month. Change the volume and the answer changes with it, which is the whole point.", "note_placeholder": true}, "about": "I'm Andrew Kam and I made this to apply for the Finance & Strategy Manager, Machines role: dataset from SEC EDGAR, supervised fine-tune on rented accelerators, honest eval, and the cost model to go with it.", "links": {"calculator": "calculator.html", "email": "andrew.kam00@gmail.com", "linkedin": ""}}};
+
+/* ===================== site sections ===================== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const F = DATA.fields, C = DATA.content;
+  const pct = v => (v*100).toFixed(1)+"%";
+  const fmtV = v => v==null ? "—" : Array.isArray(v) ? (v.length? v.join(", ") : "—")
+    : typeof v === "number" ? "$"+v.toLocaleString("en-US") : String(v);
+
+  /* TLDR */
+  if($("roleName")) $("roleName").textContent = C.tldr.role;
+  $("tldrLine").textContent = C.tldr.line1;
+  $("claims").innerHTML = C.tldr.bullets.map((b,i)=>
+    `<div class="card claim reveal"><span class="k">${String(i+1).padStart(2,"0")}</span><p>${b}</p></div>`).join("");
+
+  /* scoreboard: base vs tuned side by side per family */
+  const fr = DATA.frontier;
+  const cellHTML = c => c ? `<td class="acc">${pct(c.acc)}</td><td>$${c.cost.toFixed(2)}</td><td>${c.lat.toFixed(1)}s</td>`
+                          : `<td colspan="3" style="color:var(--muted)">—</td>`;
+  let h = `<thead>
+    <tr><th rowspan="2" style="vertical-align:bottom">Open model<br><span class="lat" style="font-weight:400">${DATA.n_test} held-out docs</span></th>
+        <th colspan="3" style="text-align:center;border-bottom:none;color:var(--s2)">Base (off the shelf)</th>
+        <th colspan="3" style="text-align:center;border-bottom:none;color:var(--s1)">Tuned on Fireworks</th>
+        <th rowspan="2" style="vertical-align:bottom">Δ acc</th></tr>
+    <tr><th>Accuracy</th><th>$/1K docs</th><th>p50</th><th>Accuracy</th><th>$/1K docs</th><th>p50</th></tr></thead><tbody>`;
+  for(const f of DATA.families){
+    if(!f.base && !f.tuned) continue;
+    const delta = (f.base && f.tuned) ? ((f.tuned.acc - f.base.acc)*100) : null;
+    h += `<tr class="${f.ours?'ours':''}"><td>${f.label}<span class="sub">${f.sub}</span></td>
+      ${f.base?cellHTML(f.base):`<td colspan="3" style="color:var(--muted)">—</td>`}
+      ${cellHTML(f.tuned)}
+      <td style="font-weight:650;color:${delta==null?'var(--muted)':(delta>=0?'var(--good)':'var(--bad)')}">${delta==null?"…":(delta>=0?"+":"")+delta.toFixed(1)}</td></tr>`;
+  }
+  if(fr){
+    h += `<tr><td colspan="8" style="padding-top:14px;color:var(--ink-2);font-size:13.5px;border-bottom:none">
+      <b>The benchmark to beat:</b> GPT-5.6-sol, rented as-is at <b>${pct(fr.acc)}</b> accuracy · <b>$${fr.cost.toFixed(2)}</b> per 1K docs · <b>${fr.lat.toFixed(1)}s</b> median. Not tunable, not ownable.</td></tr>`;
+  }
+  $("scoreTable").innerHTML = h + "</tbody>";
+  if(DATA.bars.best_label){
+    $("fieldbars").innerHTML = `<div style="grid-column:1/-1;font-size:12px;color:var(--muted)">
+      Per-field accuracy: <span class="sw" style="width:9px;height:9px;background:var(--s1)"></span>${DATA.bars.best_label}
+      vs <span class="sw" style="width:9px;height:9px;background:var(--s2)"></span>GPT-5.6-sol</div>` + F.map(fl=>{
+      const tv=(DATA.bars.best[fl]||0)*100, fv=(DATA.bars.frontier[fl]||0)*100;
+      return `<div class="fb"><span>${fl}</span><span>${tv.toFixed(0)}% vs ${fv.toFixed(0)}%</span>
+        <span class="bar"><i class="f" style="width:${fv}%"></i></span>
+        <span class="bar"><i style="width:${tv}%"></i></span></div>`;
+    }).join("");
+  }
+
+  /* story steps */
+  $("steps").innerHTML = C.story_steps.map(s=>
+    `<div class="step reveal"><div class="num">${String(s.n).padStart(2,"0")}</div><h3>${s.t}</h3><p>${s.d}</p>${s.meta?`<div class="meta">${s.meta}</div>`:""}</div>`).join("");
+
+  /* sample explorer */
+  let cur = 0;
+  function renderSample(){
+    const s = DATA.samples[cur];
+    document.querySelectorAll("#sampleChips .chip").forEach((c,i)=>c.setAttribute("aria-pressed", i===cur?"true":"false"));
+    const cols = [{name:"Gold (human reviewed)", pred:s.gold, lat:null}, ...s.models.map(m=>({name:m.name,pred:m.pred,lat:m.lat}))];
+    let t = `<thead><tr><th>field</th>${cols.map(c=>`<th>${c.name}${c.lat?` <span class="lat">${c.lat}s</span>`:""}</th>`).join("")}</tr></thead><tbody>`;
+    for(const fl of F){
+      t += `<tr><td style="color:var(--muted)">${fl}</td>`;
+      const gold = s.gold[fl];
+      cols.forEach((c,ci)=>{
+        if(c.pred==null && ci>0){ t+=`<td class="v"><span class="no">✗</span> <span class="lat">no valid JSON</span></td>`; return; }
+        const v = c.pred[fl];
+        if(ci===0){ t += `<td class="v">${fmtV(v)}</td>`; return; }
+        const hit = JSON.stringify(v)===JSON.stringify(gold) ||
+          (v!=null&&gold!=null&&String(v).toLowerCase().replace(/[^a-z0-9]/g,"")===String(gold).toLowerCase().replace(/[^a-z0-9]/g,""));
+        t += `<td class="v"><span class="${hit?"ok":"no"}">${hit?"✓":"✗"}</span> ${fmtV(v)}</td>`;
+      });
+      t += "</tr>";
+    }
+    $("cmpTable").innerHTML = t+"</tbody>";
+    $("srcLink").innerHTML = `Source: <a href="${s.url}" target="_blank" rel="noopener">${s.company}, SEC filing ${s.date}</a>.
+      ✓/✗ is a simplified match for display; the eval uses field-appropriate scoring (fuzzy names, normalized dates/amounts, set-F1 for facility types).`;
+  }
+  $("sampleChips").innerHTML = DATA.samples.map((s,i)=>
+    `<button class="chip" aria-pressed="${i===0}" data-i="${i}">${s.company.replace(/\s*\(.*$/,"")}</button>`).join("");
+  document.querySelectorAll("#sampleChips .chip").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderSample()});
+  renderSample();
+
+  /* method, devex, gtm, about */
+  $("gtmHead").textContent = C.gtm_wedge.headline;
+  $("gtmBody").textContent = C.gtm_wedge.body;
+  $("gtmTargets").textContent = C.gtm_wedge.targets;
+  $("about").textContent = C.about;
+  const mail = "mailto:"+C.links.email;
+  for(const id of ["mailto","cta","heroCta","navCta"]) if($(id)) $(id).href = mail;
+  $("footContact").innerHTML = `<a href="${mail}">${C.links.email}</a>`;
+  if($("ctaLabel")) $("ctaLabel").innerHTML = `Talk to me at <span class="lower">${C.links.email}</span>`;
+  if(C.links.linkedin){ $("liWrap").hidden=false; const l=$("liLink"); l.hidden=false; l.href=C.links.linkedin; }
+  $("stamp").textContent = "Built August 2026.";
+})();
+
+/* ===================== calculator ===================== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const FRONTIER = [
+    {id:"gpt-5.6-sol",  name:"GPT-5.6-sol ($5 / $30 per 1M)",   pin:5.00, pout:30.00},
+    {id:"gpt-5.6-terra",name:"GPT-5.6-terra ($2 / $12 per 1M)", pin:2.00, pout:12.00},
+    {id:"gpt-5.6-luna", name:"GPT-5.6-luna ($0.20 / $1.20 per 1M)", pin:0.20, pout:1.20},
+  ];
+  const OWNED = [
+    {id:"fw-8b", name:"Fireworks 8B, serverless-rate ($0.20 / $0.20 per 1M)", pin:0.20, pout:0.20,
+     tokRatio: (DATA.calc && DATA.calc.ownedTokRatio) || 1},
+  ];
+  const PRESETS = [
+    {name:"Credit-doc extraction (measured)", vol:100000,
+     tin:(DATA.calc&&DATA.calc.tin)||8944, tout:(DATA.calc&&DATA.calc.tout)||273,
+     toutOwned:(DATA.calc&&DATA.calc.toutOwned)||103, frontier:"gpt-5.6-sol",
+     upfront:(DATA.calc&&DATA.calc.upfront)||30,
+     note:"Every parameter here is measured on the run above, not estimated: token counts, both per-1K costs, and the $30 all-in to specialize (labeling + $2 LoRA training + eval). The frontier is the more verbose model, so it is priced on its own output length. Accuracy table at the top of this page."},
+    {name:"Support macro-drafting", vol:250000, tin:1800, tout:350, toutOwned:350, frontier:"gpt-5.6-terra", upfront:2500,
+     note:"Illustrative workload; upfront includes labeling + a few tuning iterations."},
+    {name:"Contract clause triage", vol:40000, tin:9000, tout:150, toutOwned:150, frontier:"gpt-5.6-sol", upfront:2500,
+     note:"Illustrative workload; upfront includes labeling + a few tuning iterations."},
+    {name:"Custom", vol:100000, tin:2000, tout:300, toutOwned:300, frontier:"gpt-5.6-sol", upfront:1000, note:""},
+  ];
+  const fmt$ = v => v >= 1e6 ? "$"+(v/1e6).toFixed(2)+"M" : v >= 1e4 ? "$"+Math.round(v/1e3)+"K"
+              : v >= 1000 ? "$"+v.toLocaleString("en-US",{maximumFractionDigits:0})
+              : "$"+v.toLocaleString("en-US",{maximumFractionDigits: v<10?2:0});
+  const fmtN = v => v >= 1e6 ? (v/1e6).toFixed(v<3e6?1:0)+"M" : v >= 1e3 ? Math.round(v/1e3)+"K" : String(Math.round(v));
+  const volFromSlider = s => Math.round(Math.pow(10, 3 + (s/1000)*4));
+  const sliderFromVol = v => Math.round((Math.log10(Math.max(1e3,Math.min(1e7,v)))-3)/4*1000);
+
+  function state(){
+    const f = FRONTIER.find(x=>x.id===$("frontierSel").value) || FRONTIER[0];
+    const o = OWNED[0];
+    return { vol: volFromSlider(+$("vol").value), tin:+$("tin").value||0, tout:+$("tout").value||0,
+             toutOwned:+$("toutOwned").value||0, f, o, upfront:+$("upfront").value||0 };
+  }
+  /* Output length is a property of the model, not the workload, so each side is priced on its
+     own. tokRatio carries the measured tokenizer difference on the same input document. */
+  const perReq = (s,m,tout) => (s.tin*(m.tokRatio||1)*m.pin + tout*m.pout)/1e6;
+  const fmtCents = v => "$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  function render(){
+    const s = state();
+    $("volLbl").textContent = fmtN(s.vol);
+    const rentMo = s.vol*perReq(s,s.f,s.tout), ownMo = s.vol*perReq(s,s.o,s.toutOwned);
+    const delta = rentMo-ownMo;
+    const beMonths = delta>0 ? s.upfront/delta : null;
+    const yearSave = delta*12 - s.upfront;
+    $("tRent").textContent = fmt$(rentMo);
+    $("tRentD").textContent = s.f.name.split(" (")[0]+" · "+fmtCents(perReq(s,s.f,s.tout)*1000)+" per 1K requests";
+    $("tOwn").textContent = fmt$(ownMo);
+    $("tOwnD").textContent = "tuned open model · "+fmtCents(perReq(s,s.o,s.toutOwned)*1000)+" per 1K requests + "+fmt$(s.upfront)+" one-time";
+    $("tBE").textContent = beMonths==null ? "—" : beMonths<=1/30 ? "<1 day"
+        : beMonths<1 ? (d=>d+(d===1?" day":" days"))(Math.max(1,Math.round(beMonths*30.44))) : beMonths.toFixed(1)+" months";
+    $("tBED").textContent = beMonths==null ? "owned isn't cheaper at these prices" : "one-time cost recovered at current volume";
+    $("tSave").textContent = (yearSave>=0?"":"−")+fmt$(Math.abs(yearSave));
+    $("tSaveD").textContent = ownMo>0&&rentMo>0 ? (rentMo/ownMo).toFixed(1)+"× cheaper per request once tuned" : "";
+    drawChart(rentMo, ownMo, s.upfront, beMonths);
+    drawTable(rentMo, ownMo, s.upfront);
+  }
+
+  function drawChart(rentMo, ownMo, upfront, beMonths){
+    const svg = $("chart"), W = svg.clientWidth || 900, H = 360,
+          M = {t:18, r:170, b:34, l:64}, IW = W-M.l-M.r, IH = H-M.t-M.b;
+    const maxY = Math.max(rentMo*12, upfront+ownMo*12)*1.06 || 1;
+    const x = m => M.l + m/12*IW, y = v => M.t + IH - v/maxY*IH;
+    const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const s1 = css("--s1"), s2 = css("--s2");
+    let g = "";
+    for(let i=0;i<=4;i++){
+      const v = maxY*i/4, yy = y(v);
+      g += `<line x1="${M.l}" y1="${yy}" x2="${M.l+IW}" y2="${yy}" stroke="var(--grid)" stroke-width="1"/>`
+         + `<text x="${M.l-8}" y="${yy+4}" text-anchor="end">${fmt$(v)}</text>`;
+    }
+    for(let m=0;m<=12;m+=3)
+      g += `<text x="${x(m)}" y="${H-10}" text-anchor="middle">${m===0?"start":m+" mo"}</text>`;
+    g += `<line x1="${M.l}" y1="${y(0)}" x2="${M.l+IW}" y2="${y(0)}" stroke="var(--baseline)" stroke-width="1"/>`;
+    const pts = f => Array.from({length:13},(_,m)=>`${x(m)},${y(f(m))}`).join(" ");
+    g += `<polyline points="${pts(m=>rentMo*m)}" fill="none" stroke="${s2}" stroke-width="2" stroke-linecap="round"/>`;
+    g += `<polyline points="${pts(m=>upfront+ownMo*m)}" fill="none" stroke="${s1}" stroke-width="2" stroke-linecap="round"/>`;
+    g += `<text class="dl" x="${x(12)+8}" y="${y(rentMo*12)+4}" fill="var(--ink-1)">Renting</text>`;
+    g += `<text class="dl" x="${x(12)+8}" y="${y(upfront+ownMo*12)+(Math.abs(y(rentMo*12)-y(upfront+ownMo*12))<18?16:4)}" fill="var(--ink-1)">Owning</text>`;
+    if(beMonths!=null && beMonths<=12){
+      const bx = x(beMonths), by = y(rentMo*beMonths);
+      g += `<line x1="${bx}" y1="${by}" x2="${bx}" y2="${y(0)}" stroke="var(--baseline)" stroke-width="1" stroke-dasharray="3 4"/>`
+         + `<circle cx="${bx}" cy="${by}" r="5" fill="var(--surface-1)" stroke="var(--ink-1)" stroke-width="2"/>`
+         + `<text class="be-label" x="${bx+9}" y="${by-9}">breakeven ${beMonths<1?(d=>d+(d===1?" day":" days"))(Math.max(1,Math.round(beMonths*30.44))):beMonths.toFixed(1)+" mo"}</text>`;
+    }
+    g += `<line id="xh" x1="0" y1="${M.t}" x2="0" y2="${y(0)}" stroke="var(--baseline)" stroke-width="1" visibility="hidden"/>`
+       + `<circle id="xhr" r="4" fill="${s2}" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>`
+       + `<circle id="xho" r="4" fill="${s1}" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>`
+       + `<rect id="hit" x="${M.l}" y="${M.t}" width="${IW}" height="${IH}" fill="transparent"/>`;
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    svg.innerHTML = g;
+    const tip = $("tooltip");
+    $("hit").onmousemove = ev => {
+      const r = svg.getBoundingClientRect(), mx = (ev.clientX-r.left)*(W/r.width);
+      const m = Math.min(12, Math.max(0,(mx-M.l)/IW*12)), ms = Math.round(m*4)/4;
+      const rc = rentMo*ms, oc = upfront+ownMo*ms, xx = x(ms);
+      $("xh").setAttribute("x1",xx); $("xh").setAttribute("x2",xx); $("xh").setAttribute("visibility","visible");
+      $("xhr").setAttribute("cx",xx); $("xhr").setAttribute("cy",y(rc)); $("xhr").setAttribute("visibility","visible");
+      $("xho").setAttribute("cx",xx); $("xho").setAttribute("cy",y(oc)); $("xho").setAttribute("visibility","visible");
+      tip.style.display="block";
+      tip.style.left = Math.min(window.innerWidth-190, ev.clientX+14)+"px";
+      tip.style.top = (ev.clientY+12)+"px";
+      tip.innerHTML = `<div class="t">${ms===0?"start":"month "+ms}</div>
+        <div><span class="sw" style="background:${s2}"></span>Renting&nbsp; <b>${fmt$(rc)}</b></div>
+        <div><span class="sw" style="background:${s1}"></span>Owning&nbsp; <b>${fmt$(oc)}</b></div>
+        <div class="t" style="margin-top:3px">${rc>oc?"owning ahead by "+fmt$(rc-oc):"renting ahead by "+fmt$(oc-rc)}</div>`;
+    };
+    $("hit").onmouseleave = () => { tip.style.display="none";
+      for(const id of ["xh","xhr","xho"]) $(id).setAttribute("visibility","hidden"); };
+  }
+
+  function drawTable(rentMo, ownMo, upfront){
+    let rows = "";
+    for(let m=1;m<=12;m++){
+      const rc=rentMo*m, oc=upfront+ownMo*m;
+      rows += `<tr><td>Month ${m}</td><td class="v">${fmt$(rc)}</td><td class="v">${fmt$(oc)}</td>
+        <td class="v" style="color:${rc>=oc?"var(--good)":"var(--ink-2)"}">${rc>=oc?fmt$(rc-oc):"−"+fmt$(oc-rc)}</td></tr>`;
+    }
+    $("tblWrap").innerHTML = `<table class="cmp"><thead><tr><th>Cumulative</th><th>Renting</th><th>Owning</th><th>Owning saves</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function applyPreset(p, btn){
+    $("vol").value = sliderFromVol(p.vol); $("tin").value = p.tin; $("tout").value = p.tout;
+    $("toutOwned").value = p.toutOwned != null ? p.toutOwned : p.tout;
+    $("frontierSel").value = p.frontier; $("upfront").value = p.upfront;
+    document.querySelectorAll("#calcPresets .chip").forEach(c=>c.setAttribute("aria-pressed", c===btn ? "true":"false"));
+    render();
+  }
+  $("frontierSel").innerHTML = FRONTIER.map(f=>`<option value="${f.id}">${f.name}</option>`).join("");
+  $("ownedName").textContent = OWNED[0].name;
+  const wrap = $("calcPresets");
+  PRESETS.forEach((p,i)=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.textContent=p.name; b.setAttribute("aria-pressed", i===0?"true":"false");
+    b.title = p.note; b.onclick = ()=>applyPreset(p,b);
+    wrap.appendChild(b);
+  });
+  for(const id of ["vol","tin","tout","toutOwned","frontierSel","upfront"])
+    $(id).addEventListener("input", ()=>{
+      document.querySelectorAll("#calcPresets .chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+      document.querySelectorAll("#calcPresets .chip")[3].setAttribute("aria-pressed","true");
+      render();
+    });
+  $("tblBtn").onclick = ()=>{ const w=$("tblWrap"); w.hidden=!w.hidden;
+    $("tblBtn").textContent = w.hidden?"View as table":"Hide table";
+    $("tblBtn").setAttribute("aria-expanded", String(!w.hidden)); };
+  applyPreset(PRESETS[0], document.querySelector("#calcPresets .chip"));
+  addEventListener("resize", render);
+})();
+
+/* ===================== chrome: hero art, nav, reveal ===================== */
+(function(){
+  const $ = id => document.getElementById(id);
+
+  /* Hero eyebrow carries the role, so it does not repeat the H1. */
+  if($("heroEyebrow")) $("heroEyebrow").textContent = DATA.content.tldr.role;
+
+  /* Hero art: per-field accuracy as pixel bars in the purple ramp, with the rented
+     frontier marked as a neutral tick. Spec calls for pixel/voxel art, never a photo.
+     Everything here is drawn from DATA, so it cannot disagree with the table below. */
+  const art = $("pixelArt");
+  if(art && DATA.bars && DATA.bars.best_label){
+    const F = DATA.fields, ROWS = 10, CW = 46, CG = 8, CH = 20, RG = 2;
+    const W = F.length*CW + (F.length-1)*CG, H = ROWS*CH + (ROWS-1)*RG;
+    const ramp = ["#E0D2FD","#CEB4FF","#B695FD","#9D72FE","#9D72FE","#8349FE","#8349FE","#6726FE","#6726FE","#6726FE"];
+    let g = "";
+    F.forEach((fl,ci)=>{
+      const x = ci*(CW+CG);
+      const tv = DATA.bars.best[fl]||0, fv = DATA.bars.frontier[fl]||0;
+      const lit = Math.round(tv*ROWS);
+      for(let r=0;r<ROWS;r++){
+        const y = H - (r+1)*CH - r*RG;                 // fill from the bottom up
+        g += `<rect x="${x}" y="${y}" width="${CW}" height="${CH}" fill="${r<lit?ramp[r]:"#E8E8E8"}"/>`;
+      }
+      const fy = H - fv*H;
+      g += `<rect x="${x}" y="${Math.max(0,fy-1)}" width="${CW}" height="2" fill="#696969"/>`;
+    });
+    art.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    art.setAttribute("preserveAspectRatio","xMidYMid meet");
+    art.innerHTML = g;
+    if($("artLabel")) $("artLabel").textContent = "Per-field accuracy";
+    if($("artScale")) $("artScale").textContent = DATA.n_test + " held-out docs";
+  }
+
+  /* Nav shadow on scroll only, per the header spec. */
+  /* Transparent nav over one inverted band: flip the type to ivory while the band is
+     behind the bar, or the links disappear into it. */
+  const nav = $("siteNav"), band = document.querySelector(".band");
+  if(nav && band){
+    const sync = () => {
+      const r = band.getBoundingClientRect();
+      nav.classList.toggle("over-dark", r.top <= 36 && r.bottom >= 36);
+    };
+    addEventListener("scroll", sync, {passive:true});
+    addEventListener("resize", sync);
+    sync();
+  }
+
+  /* Enter motion: 500ms cubic-bezier(.33,1,.68,1), translateY 16 -> rest. */
+  if(matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window){
+    const io = new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    }), {rootMargin:"0px 0px -10% 0px"});
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+  }
+
+  /* Underline the current section in the nav. */
+  const links = [...document.querySelectorAll(".navlinks a")];
+  const targets = links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if(targets.length && "IntersectionObserver" in window){
+    const seen = new Set();
+    const spy = new IntersectionObserver(es=>{
+      es.forEach(e=> e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
+      let cur = null;
+      for(const t of targets) if(seen.has(t.id)){ cur = t.id; break; }
+      links.forEach(a=>a.classList.toggle("current", cur && a.getAttribute("href") === "#"+cur));
+    }, {rootMargin:"-88px 0px -60% 0px"});
+    targets.forEach(t=>spy.observe(t));
+  }
+})();
+</script>
+</body>
+</html>
